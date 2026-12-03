@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-white py-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 text-sm text-slate-600 sm:flex-row">
+    <p>© {year} {site.name}</p>
+    <p>{site.focus.join(' · ')}</p>
+  </div>
+</footer>

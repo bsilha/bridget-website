@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.tsx';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Featured from '../components/Featured.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Beyond from '../components/Beyond.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { nav, site } from '../data/site';
+---
+
+<Base>
+  <Nav client:load items={nav} resumeUrl={site.resumeUrl} calendarUrl={site.calendarUrl} />
+  <main id="main">
+    <Hero />
+    <About />
+    <Featured />
+    <Experience />
+    <Projects />
+    <Beyond />
+    <Contact />
+  </main>
+  <Footer />
+</Base>
