@@ -1,29 +1,23 @@
 // Featured work (AI governance) plus earlier analytical projects.
 
+// The AI work section. Keep to what the résumé says: no details about individual test questions.
 export const featured = {
-  title: 'Campaign Finance AI Research Tool',
-  subtitle: 'Built it, tested it, and assessed whether it should launch',
-  build: {
-    heading: 'Build',
-    points: [
-      'An MCP server, designed with Claude Code, that answers campaign finance questions for federal law plus New York, Georgia, and California, expanding to all 50 states.',
-      'Pulls live data from the FEC API and generates federal filing deadlines.',
-    ],
-  },
+  title: 'Campaign finance AI research tool',
+  intro:
+    'An MCP server, designed with Claude Code, that answers campaign finance questions for federal law plus New York, Georgia, and California (expanding to all 50 states), pulls live FEC API data, and generates federal filing deadlines.',
   test: {
-    heading: 'Test',
+    heading: 'Does it give the right answer?',
     result: { correct: 19, total: 20 },
-    points: ['Tested against 20 campaign finance questions; 19 answers were fully correct.'],
+    method:
+      'I wrote 20 federal and state campaign finance questions with verifiable answers, then ran the tool against them.',
   },
   assess: {
-    heading: 'Assess',
+    heading: 'Should it launch now?',
     points: [
-      'Wrote an ethical risk assessment weighing benefits, harms, and the stakeholders relying on the tool, using Stanford’s Ethics Toolkit.',
+      'Wrote an ethical risk assessment weighing the tool’s benefits, its potential harms, and the people relying on it, using Stanford’s Ethics Toolkit.',
       'Supported holding launch until after the 2026 midterms to limit election-season risk.',
     ],
   },
-  tags: ['AI governance', 'Risk assessment', 'Evaluation', 'MCP', 'FEC API'],
-  links: [] as { label: string; url: string }[],
 };
 
 export type Project = {

@@ -27,10 +27,32 @@ export const nav = [
   { label: 'Contact', id: 'contact' },
 ];
 
-// Headline numbers, each taken directly from the résumé.
-export const stats = [
-  { value: '8 yrs', label: 'turning campaign finance law into requirements, controls, and documentation' },
-  { value: '40+', label: 'federal and state jurisdictions tracked' },
-  { value: '19 / 20', label: 'test answers fully correct for the AI research tool I built' },
-  { value: '30,000+', label: 'FEC submissions made visible through dashboards I designed' },
+// The hero's "governance chain". Each chain is ONE real project, and every step
+// comes straight from the résumé, so each arrow is a cause-and-effect Bridget can defend.
+export type ChainStep = { step: string; text: string };
+export type Chain = { id: string; label: string; summary: string; steps: ChainStep[] };
+
+export const chains: Chain[] = [
+  {
+    id: 'ai-tool',
+    label: 'AI research tool',
+    summary: 'An AI tool for campaign finance compliance, from the law to the launch decision.',
+    steps: [
+      { step: 'Rule', text: 'Federal campaign finance law, plus New York, Georgia, and California' },
+      { step: 'Build', text: 'An MCP tool that answers compliance questions, pulls live FEC data, and generates filing deadlines' },
+      { step: 'Test', text: '20 federal and state questions with verifiable answers: 19 fully correct' },
+      { step: 'Decide', text: 'Ethical risk assessment of benefits, harms, and stakeholders, then held launch until after the 2026 midterms' },
+    ],
+  },
+  {
+    id: 'georgia',
+    label: 'Georgia e-filing migration',
+    summary: 'The same method, before AI: a statewide system change with a hard deadline.',
+    steps: [
+      { step: 'Rule', text: 'Georgia moved to a new statewide e-filing system, with a February 2026 deadline' },
+      { step: 'Build', text: 'Aristotle’s build for the new system' },
+      { step: 'Test', text: 'Validated in the vendor’s test environment months early' },
+      { step: 'Outcome', text: 'Launched with only minor issues, and 35+ clients filed on time' },
+    ],
+  },
 ];
