@@ -6,7 +6,10 @@ export const site = {
   description:
     'AI compliance and governance professional who turns complex regulation into controls and tests AI systems against them. 8 years in campaign finance compliance; Georgetown MPP.',
   focus: ['AI governance', 'responsible AI', 'AI compliance and risk', 'civic tech'],
-  currently: 'Senior Compliance Data Analyst at Aristotle in Washington, DC',
+  role: 'Senior Compliance Data Analyst',
+  employer: 'Aristotle',
+  location: 'Washington, DC',
+  offTheClock: 'BASE jumper, skydiver, and recipe tester',
   resumeUrl: '/Bridget_Silha_Resume.pdf',
   calendarUrl: 'https://calendar.app.google/9ihLWw3LjqMUXzqz5',
   linkedinUrl: 'https://www.linkedin.com/in/bridget-silha/',
@@ -19,10 +22,10 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'About', id: 'about' },
-  { label: 'AI work', id: 'featured' },
+  { label: 'Work', id: 'work' },
+  { label: 'AI tool', id: 'featured' },
   { label: 'Experience', id: 'experience' },
-  { label: 'Earlier work', id: 'projects' },
+  { label: 'About', id: 'about' },
   { label: 'Beyond the data', id: 'beyond' },
   { label: 'Contact', id: 'contact' },
 ];
@@ -39,7 +42,7 @@ export const chains: Chain[] = [
     summary: 'An AI tool for campaign finance compliance, from the law to the launch decision.',
     steps: [
       { step: 'Rule', text: 'Federal campaign finance law, plus New York, Georgia, and California' },
-      { step: 'Build', text: 'An MCP tool that answers compliance questions, pulls live FEC data, and generates filing deadlines' },
+      { step: 'Build', text: 'An AI assistant that answers compliance questions, pulls live FEC data, and generates filing deadlines' },
       { step: 'Test', text: '20 federal and state questions with verifiable answers: 19 fully correct' },
       { step: 'Decide', text: 'Ethical risk assessment of benefits, harms, and stakeholders, then held launch until after the 2026 midterms' },
     ],

@@ -20,6 +20,43 @@ export const featured = {
   },
 };
 
+// "Selected work": the four projects a recruiter should see first. Facts from the résumé only.
+export type Selected = {
+  title: string;
+  outcome: string;
+  context: string;
+  href: string;
+  external?: boolean;
+};
+
+export const selected: Selected[] = [
+  {
+    title: 'Campaign finance AI research tool',
+    outcome: '19 of 20 answers fully correct; launch held until after the 2026 midterms to limit election-season risk.',
+    context: 'AI governance at Aristotle',
+    href: '#featured',
+  },
+  {
+    title: 'Georgia e-filing migration',
+    outcome: 'Validated the new system months early; 35+ clients kept filing through the February 2026 deadline.',
+    context: 'Regulatory compliance at Aristotle',
+    href: '#experience',
+  },
+  {
+    title: 'FEC reporting dashboards',
+    outcome: 'A reporting database and Power BI and Tableau dashboards covering 30,000+ FEC submissions over 6 years.',
+    context: 'Data and reporting at Aristotle',
+    href: '#experience',
+  },
+  {
+    title: 'Super PACs in the 2018 election',
+    outcome: 'A machine learning model that predicts whether a political committee is a Super PAC.',
+    context: 'Independent machine learning project',
+    href: 'https://drive.google.com/file/d/1M68OZeIbnf3py4-obOblnNjLuUiNa2kX/view?usp=sharing',
+    external: true,
+  },
+];
+
 export type Project = {
   title: string;
   description: string;
@@ -42,12 +79,6 @@ export const projects: Project[] = [
       'How jurisdictions in Louisiana, Alabama, and Tennessee relied on vulnerable voting systems ahead of the November 2020 elections.',
     link: 'https://drive.google.com/file/d/1koH588omhVRFSwgScXnRo_58UFwnXf_R/view?usp=share_link',
     tags: ['Election security', 'Policy'],
-  },
-  {
-    title: 'Super PACs in the 2018 Election',
-    description: 'A machine learning model that predicts whether a political committee is a Super PAC.',
-    link: 'https://drive.google.com/file/d/1M68OZeIbnf3py4-obOblnNjLuUiNa2kX/view?usp=sharing',
-    tags: ['Machine learning', 'Political finance'],
   },
   {
     title: 'Customer Retention & Revenue Dashboard',
