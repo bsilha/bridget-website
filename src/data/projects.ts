@@ -7,7 +7,6 @@ export const featured = {
     heading: 'Build',
     points: [
       'An MCP server, designed with Claude Code, that answers campaign finance questions for federal law plus New York, Georgia, and California, expanding to all 50 states.',
-      'Answers are grounded in official rulebook PDFs and cited by source and page, rather than recalled by the model.',
       'Pulls live data from the FEC API and generates federal filing deadlines.',
     ],
   },
@@ -24,7 +23,7 @@ export const featured = {
     ],
   },
   tags: ['AI governance', 'Risk assessment', 'Evaluation', 'MCP', 'FEC API'],
-  links: [{ label: 'View code on GitHub', url: 'https://github.com/bsilha/FEC_MCP' }],
+  links: [] as { label: string; url: string }[],
 };
 
 export type Project = {
