@@ -4,8 +4,7 @@ import { adventures, recipes } from '../data/beyond';
 
 <section id="beyond" class="py-20">
   <div class="mx-auto max-w-6xl px-6">
-    <p class="section-eyebrow">Beyond the data</p>
-    <h2 class="section-title">Off the clock</h2>
+    <h2 class="section-title">Beyond the data</h2>
     <p class="mt-3 max-w-3xl text-lg text-slate-600">
       When I&rsquo;m not reading regulations, you&rsquo;ll find me in the kitchen or jumping off of something.
     </p>
@@ -42,7 +41,7 @@ import { adventures, recipes } from '../data/beyond';
         <p class="mt-1 text-slate-700">{recipes.description}</p>
       </div>
       <a href={recipes.link} target="_blank" rel="noopener noreferrer" class="btn-secondary shrink-0 text-sm">
-        View recipes <span aria-hidden="true">↗</span>
+        View recipes<span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
   </div>

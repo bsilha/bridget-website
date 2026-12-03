@@ -1,13 +1,22 @@
 {
-  "$comment": "Single source of truth for résumé content on the site. Loosely follows the JSON Resume schema (jsonresume.org). Keep in sync with public/Bridget_Silha_Resume.pdf until the PDF is generated from this file (Phase 2).",
+  "$comment": "Single source of truth for résumé content on the site. Loosely follows the JSON Resume schema (jsonresume.org). Keep in sync with public/Bridget_Silha_Resume.pdf until the PDF is generated from this file (Phase 2). Highlights marked \"onSite\": true are the ones shown on the website; the rest stay in the PDF.",
   "basics": {
     "name": "Bridget Silha",
     "label": "AI Compliance & Governance",
     "summary": "AI compliance and governance professional who turns complex regulation into controls and tests AI systems against them.",
-    "location": { "city": "Washington", "region": "DC" },
+    "location": {
+      "city": "Washington",
+      "region": "DC"
+    },
     "profiles": [
-      { "network": "LinkedIn", "url": "https://www.linkedin.com/in/bridget-silha/" },
-      { "network": "GitHub", "url": "https://github.com/bsilha" }
+      {
+        "network": "LinkedIn",
+        "url": "https://www.linkedin.com/in/bridget-silha/"
+      },
+      {
+        "network": "GitHub",
+        "url": "https://github.com/bsilha"
+      }
     ],
     "updated": "December 2026"
   },
@@ -16,41 +25,49 @@
       "name": "Aristotle",
       "location": "Washington, DC",
       "roles": [
-        { "position": "Senior Compliance Data Analyst", "startDate": "2026", "endDate": "Present" },
-        { "position": "Compliance Specialist", "startDate": "July 2018", "endDate": "2026" }
+        {
+          "position": "Senior Compliance Data Analyst",
+          "startDate": "2026",
+          "endDate": "Present"
+        },
+        {
+          "position": "Compliance Specialist",
+          "startDate": "July 2018",
+          "endDate": "2026"
+        }
       ],
       "highlights": [
         {
-          "tag": "AI governance",
-          "text": "Wrote an ethical risk assessment of an AI compliance research tool, weighing benefits, harms, and affected stakeholders; supported holding launch until after the 2026 midterms to limit election-season risk."
+          "text": "Wrote an ethical risk assessment of an AI compliance research tool, weighing benefits, harms, and affected stakeholders; supported holding launch until after the 2026 midterms to limit election-season risk.",
+          "onSite": true
         },
         {
-          "tag": "AI governance",
-          "text": "Built the tool: an MCP server, designed with Claude Code, that answers campaign finance questions for federal law plus New York, Georgia, and California (expanding to all 50 states), pulls live FEC API data, and generates federal filing deadlines; 19 of 20 test answers fully correct."
+          "text": "Built the tool: an MCP server, designed with Claude Code, that answers campaign finance questions for federal law plus New York, Georgia, and California (expanding to all 50 states), pulls live FEC API data, and generates federal filing deadlines; 19 of 20 test answers fully correct.",
+          "onSite": true
         },
         {
-          "tag": "Regulatory compliance",
-          "text": "Tracked regulations across 40+ federal and state jurisdictions and turned changes into requirements engineers shipped across 7+ filing systems (e.g., NY import fields, GA disbursement codes), verifying releases with SQL."
+          "text": "Tracked regulations across 40+ federal and state jurisdictions and turned changes into requirements engineers shipped across 7+ filing systems (e.g., NY import fields, GA disbursement codes), verifying releases with SQL.",
+          "onSite": true
         },
         {
-          "tag": "Regulatory compliance",
-          "text": "Kept 35+ Georgia clients filing by the Feb 2026 deadline through a statewide e-filing system migration by validating Aristotle's build in the vendor's test environment months early; it launched with only minor issues."
+          "text": "Kept 35+ Georgia clients filing by the Feb 2026 deadline through a statewide e-filing system migration by validating Aristotle's build in the vendor's test environment months early; it launched with only minor issues.",
+          "onSite": false
         },
         {
-          "tag": "Testing & QA",
-          "text": "Logged and resolved 34 issues (24 bugs, 10 improvements) through UAT test scenarios before a major compliance UI release, and caught an FEC Form 24 bug before it blocked client filings on two platforms."
+          "text": "Logged and resolved 34 issues (24 bugs, 10 improvements) through UAT test scenarios before a major compliance UI release, and caught an FEC Form 24 bug before it blocked client filings on two platforms.",
+          "onSite": false
         },
         {
-          "tag": "Regulatory compliance",
-          "text": "Advised New York and Georgia regulators on campaign finance system modernization, defining transaction requirements and technical specs for 100+ clients reporting up to $3M in contributions; primary liaison to 5 state agencies."
+          "text": "Advised New York and Georgia regulators on campaign finance system modernization, defining transaction requirements and technical specs for 100+ clients reporting up to $3M in contributions; primary liaison to 5 state agencies.",
+          "onSite": false
         },
         {
-          "tag": "Data",
-          "text": "Gave leadership automatically refreshed visibility into 30,000+ FEC submissions over 6 years by designing a centralized reporting database and Power BI and Tableau dashboards for high-volume filing cycles."
+          "text": "Gave leadership automatically refreshed visibility into 30,000+ FEC submissions over 6 years by designing a centralized reporting database and Power BI and Tableau dashboards for high-volume filing cycles.",
+          "onSite": false
         },
         {
-          "tag": "Testing & QA",
-          "text": "Reconstructed a server incident timeline through engineer interviews when logs were inconclusive; the post-mortem led the team to add system logging."
+          "text": "Reconstructed a server incident timeline through engineer interviews when logs were inconclusive; the post-mortem led the team to add system logging.",
+          "onSite": false
         }
       ]
     },
@@ -58,12 +75,16 @@
       "name": "Michigan House of Representatives",
       "location": "Lansing, MI",
       "roles": [
-        { "position": "Legislative Fellow", "startDate": "January 2018", "endDate": "April 2018" }
+        {
+          "position": "Legislative Fellow",
+          "startDate": "January 2018",
+          "endDate": "April 2018"
+        }
       ],
       "highlights": [
         {
-          "tag": "Policy",
-          "text": "Analyzed the $25B Department of Health and Human Services budget and briefed the Representative on proposed amendments; selected from 500+ applicants statewide."
+          "text": "Analyzed the $25B Department of Health and Human Services budget and briefed the Representative on proposed amendments; selected from 500+ applicants statewide.",
+          "onSite": true
         }
       ]
     }
@@ -96,21 +117,52 @@
     }
   ],
   "certificates": [
-    { "name": "Microsoft Power BI Data Analyst Associate", "date": "2023" },
-    { "name": "IBM Artificial Intelligence Fundamentals", "date": "2024" }
+    {
+      "name": "Microsoft Power BI Data Analyst Associate",
+      "date": "2023"
+    },
+    {
+      "name": "IBM Artificial Intelligence Fundamentals",
+      "date": "2024"
+    }
   ],
   "skills": [
     {
       "name": "AI governance",
-      "keywords": ["AI risk assessment", "Responsible AI adoption frameworks", "AI tool evaluation & test design", "Ethics review (Stanford Ethics Toolkit)", "Stakeholder impact analysis"]
+      "keywords": [
+        "AI risk assessment",
+        "Responsible AI adoption frameworks",
+        "AI tool evaluation & test design",
+        "Ethics review (Stanford Ethics Toolkit)",
+        "Stakeholder impact analysis"
+      ]
     },
     {
       "name": "Regulatory compliance",
-      "keywords": ["Regulatory → product requirements", "Regulatory reporting", "Regulator liaison", "UAT", "Issue tracking", "Incident post-mortems", "Compliance documentation", "Data governance", "System migration", "Staff & client training"]
+      "keywords": [
+        "Regulatory → product requirements",
+        "Regulatory reporting",
+        "Regulator liaison",
+        "UAT",
+        "Issue tracking",
+        "Incident post-mortems",
+        "Compliance documentation",
+        "Data governance",
+        "System migration",
+        "Staff & client training"
+      ]
     },
     {
       "name": "Technical",
-      "keywords": ["Claude Code", "Model Context Protocol (MCP)", "REST APIs (FEC API)", "SQL", "Power BI", "Tableau", "Python (foundational)"]
+      "keywords": [
+        "Claude Code",
+        "Model Context Protocol (MCP)",
+        "REST APIs (FEC API)",
+        "SQL",
+        "Power BI",
+        "Tableau",
+        "Python (foundational)"
+      ]
     }
   ]
 }

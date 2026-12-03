@@ -5,8 +5,8 @@ export const site = {
   title: 'Bridget Silha | AI Governance & Compliance',
   description:
     'AI compliance and governance professional who turns complex regulation into controls and tests AI systems against them. 8 years in campaign finance compliance; Georgetown MPP.',
-  focus: ['AI Governance', 'Responsible AI', 'AI Compliance & Risk', 'Civic Tech'],
-  currently: 'Senior Compliance Data Analyst at Aristotle, Washington, DC',
+  focus: ['AI governance', 'responsible AI', 'AI compliance and risk', 'civic tech'],
+  currently: 'Senior Compliance Data Analyst at Aristotle in Washington, DC',
   resumeUrl: '/Bridget_Silha_Resume.pdf',
   calendarUrl: 'https://calendar.app.google/9ihLWw3LjqMUXzqz5',
   linkedinUrl: 'https://www.linkedin.com/in/bridget-silha/',
@@ -20,10 +20,10 @@ export const site = {
 
 export const nav = [
   { label: 'About', id: 'about' },
-  { label: 'Featured', id: 'featured' },
+  { label: 'AI work', id: 'featured' },
   { label: 'Experience', id: 'experience' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Beyond the Data', id: 'beyond' },
+  { label: 'Earlier work', id: 'projects' },
+  { label: 'Beyond the data', id: 'beyond' },
   { label: 'Contact', id: 'contact' },
 ];
 

@@ -5,34 +5,19 @@ import { site, stats } from '../data/site';
 <section id="top" class="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white">
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.3fr_1fr] lg:py-24">
     <div>
-      <ul class="flex flex-wrap gap-2" aria-label="Focus areas">
-        {
-          site.focus.map((f) => (
-            <li class="rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-semibold tracking-wide text-brand-700 uppercase">
-              {f}
-            </li>
-          ))
-        }
-      </ul>
-
-      <h1 class="mt-6 text-5xl font-black tracking-tight text-ink sm:text-6xl">Bridget Silha</h1>
+      <h1 class="text-5xl font-black tracking-tight text-ink sm:text-6xl">Bridget Silha</h1>
       <div class="mt-4 h-1 w-20 bg-accent-500" aria-hidden="true"></div>
 
       <p class="mt-6 text-xl leading-relaxed text-slate-700 sm:text-2xl">
-        I turn complex regulation into <strong class="font-bold text-brand-700">controls</strong>, and test AI systems
-        against them.
+        I turn complex regulation into controls, and test AI systems against them.
       </p>
 
-      <p class="mt-4 flex items-center gap-2 text-sm text-slate-600">
-        <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
-          <span class="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60 motion-safe:animate-ping"></span>
-          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-600"></span>
-        </span>
-        <span><span class="font-semibold">Currently:</span> {site.currently}</span>
+      <p class="mt-4 text-base text-slate-600">
+        Focused on {site.focus.slice(0, -1).join(', ')}, and {site.focus.at(-1)}. Currently {site.currently}.
       </p>
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href={site.resumeUrl} class="btn-primary">Download résumé (PDF)</a>
+        <a href={site.resumeUrl} class="btn-primary">Download résumé</a>
         <a href="#featured" class="btn-secondary">See my AI governance work</a>
       </div>
     </div>
@@ -47,7 +32,7 @@ import { site, stats } from '../data/site';
           width="384"
           height="384"
           fetchpriority="high"
-          class="relative h-72 w-72 rounded-lg object-cover shadow-xl sm:h-96 sm:w-96"
+          class="relative h-56 w-56 rounded-lg object-cover shadow-xl sm:h-96 sm:w-96"
         />
       </div>
     </div>

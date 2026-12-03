@@ -74,7 +74,7 @@ export default function Nav({ items, resumeUrl, calendarUrl }: Props) {
           </li>
           <li>
             <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn-primary px-4! py-2! text-sm">
-              <CalendarDays size={16} aria-hidden="true" /> Let&rsquo;s talk
+              <CalendarDays size={16} aria-hidden="true" /> Schedule a call
             </a>
           </li>
         </ul>
@@ -107,12 +107,12 @@ export default function Nav({ items, resumeUrl, calendarUrl }: Props) {
             ))}
             <li>
               <a href={resumeUrl} className="block py-2 text-sm font-medium text-slate-700">
-                Résumé (PDF)
+                Résumé
               </a>
             </li>
             <li className="pt-2">
               <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn-primary w-full text-sm">
-                Let&rsquo;s talk
+                Schedule a call
               </a>
             </li>
           </ul>

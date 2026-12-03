@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Public Sans: the U.S. Web Design System typeface, self-hosted so every visitor sees the same font. */
+@import '@fontsource-variable/public-sans';
 
 @theme {
   --color-brand-50: #eff4ff;
@@ -11,7 +13,7 @@
   --color-accent-600: #d9560b;
   --color-ink: #0f172a;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 html {
@@ -39,10 +41,6 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-accent-500);
   outline-offset: 2px;
-}
-
-.section-eyebrow {
-  @apply text-sm font-semibold tracking-widest text-brand-700 uppercase;
 }
 
 .section-title {
