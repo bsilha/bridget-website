@@ -1,0 +1,52 @@
+---
+import { selected, projects } from '../data/projects';
+---
+
+<section id="work" class="py-16">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="section-title">Selected work</h2>
+
+    <ul class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
+      {
+        selected.map((w) => (
+          <li class="group relative border-t-2 border-ink pt-4">
+            <h3 class="text-xl font-bold text-ink">
+              <a
+                href={w.href}
+                {...(w.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                class="after:absolute after:inset-0 after:content-[''] group-hover:text-brand-700"
+              >
+                {w.title}
+                {w.external && <span class="sr-only"> (opens in a new tab)</span>}
+              </a>
+            </h3>
+            <p class="mt-2 max-w-[55ch] leading-relaxed text-slate-700">{w.outcome}</p>
+            <p class="mt-2 text-sm text-slate-500">{w.context}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <details class="group/more mt-10 border-t border-slate-200 pt-4">
+      <summary class="cursor-pointer list-none font-semibold text-brand-700 hover:text-brand-800 [&::-webkit-details-marker]:hidden">
+        <span class="mr-1.5 inline-block transition-transform group-open/more:rotate-90" aria-hidden="true">▸</span>
+        More projects ({projects.length})
+      </summary>
+      <ul class="mt-4 divide-y divide-slate-200">
+        {
+          projects.map((p) => (
+            <li class="grid gap-1 py-4 md:grid-cols-[20rem_1fr] md:gap-10">
+              <h3 class="font-semibold text-ink">
+                <a href={p.link} target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-4 hover:text-brand-700 hover:decoration-brand-700">
+                  {p.title}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </h3>
+              <p class="max-w-[68ch] text-slate-600">{p.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+/* Public Sans: the U.S. Web Design System typeface, self-hosted so every visitor sees the same font. */
+@import '@fontsource-variable/public-sans';
+
+@theme {
+  --color-brand-50: #eff4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-600: #1f4fd1;
+  --color-brand-700: #1a40b0;
+  --color-brand-800: #17358c;
+  --color-brand-900: #0f2257;
+  --color-accent-50: #fff4ea;
+  --color-accent-500: #f26b1d;
+  --color-accent-600: #d9560b;
+  --color-ink: #0f172a;
+
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keep section headings clear of the sticky nav */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
+
+/* Visible focus ring for keyboard users everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-accent-500);
+  outline-offset: 2px;
+}
+
+.section-title {
+  @apply mt-2 text-4xl font-black tracking-tight text-ink sm:text-5xl;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand-700 px-6 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-brand-800;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white;
+}
+
+/* Governance chain: the page's one orchestrated motion.
+   On load the line draws and the steps appear in order; switching tabs just cross-fades. */
+@media (prefers-reduced-motion: no-preference) {
+  .chain-intro .chain-line {
+    transform-origin: top left;
+    animation: chain-draw-y 900ms ease-out both;
+  }
+  @media (min-width: 48rem) {
+    .chain-intro .chain-line {
+      animation-name: chain-draw-x;
+    }
+  }
+  .chain-intro .chain-step {
+    animation: chain-step-in 450ms ease-out both;
+    animation-delay: calc(var(--i) * 220ms + 150ms);
+  }
+  .chain-swap {
+    animation: chain-fade 250ms ease-out both;
+  }
+}
+
+@keyframes chain-draw-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes chain-draw-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes chain-step-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chain-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

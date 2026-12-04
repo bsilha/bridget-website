@@ -1,0 +1,97 @@
+---
+import resume from '../data/resume.json';
+import { site } from '../data/site';
+
+const jobs = resume.work.map((job) => ({
+  ...job,
+  shown: job.highlights.filter((h) => h.onSite),
+  hidden: job.highlights.filter((h) => !h.onSite).length,
+}));
+
+const training = [
+  ...resume.education.map((e) => ({ what: e.studyType, where: e.institution, when: e.date })),
+  ...resume.development.map((d) => ({ what: d.program, where: d.institution, when: d.date })),
+  ...resume.certificates.map((c) => ({ what: c.name, where: 'Certification', when: c.date })),
+];
+---
+
+<section id="experience" class="py-20">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="section-title">Experience</h2>
+      <a href={site.resumeUrl} class="btn-secondary text-sm">Download résumé</a>
+    </div>
+
+    <ol class="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+      {
+        jobs.map((job) => (
+          <li class="grid gap-4 py-8 md:grid-cols-[16rem_1fr] md:gap-10">
+            <div>
+              <h3 class="text-xl font-bold text-ink">{job.name}</h3>
+              <p class="text-sm text-slate-500">{job.location}</p>
+              <ul class="mt-3 space-y-1 text-sm">
+                {job.roles.map((r) => (
+                  <li>
+                    <span class="font-semibold text-slate-800">{r.position}</span>
+                    <br />
+                    <span class="text-slate-500">
+                      {r.startDate} to {r.endDate}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="max-w-[68ch]">
+              <ul class="list-disc space-y-3 pl-5 leading-relaxed text-slate-700 marker:text-accent-500">
+                {job.shown.map((h) => (
+                  <li>{h.text}</li>
+                ))}
+              </ul>
+              {job.hidden > 0 && (
+                <p class="mt-4 text-sm text-slate-600">
+                  <a href={site.resumeUrl} class="font-semibold text-brand-700 underline underline-offset-4">
+                    {job.hidden} more achievements
+                  </a>{' '}
+                  in the full résumé
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-2">
+      <div>
+        <h3 class="text-xl font-bold text-ink">Education and training</h3>
+        <ul class="mt-4 space-y-3">
+          {
+            training.map((t) => (
+              <li class="leading-snug">
+                <span class="font-semibold text-slate-800">{t.what}</span>
+                <span class="block text-sm text-slate-500">
+                  {t.where}
+                  {t.when && `, ${t.when}`}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-bold text-ink">How I work</h3>
+        <dl class="mt-4 space-y-4">
+          {
+            resume.skills.map((s) => (
+              <div>
+                <dt class="font-semibold text-slate-800">{s.name.charAt(0).toUpperCase() + s.name.slice(1)}</dt>
+                <dd class="mt-0.5 leading-relaxed text-slate-600">{s.keywords.join(', ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

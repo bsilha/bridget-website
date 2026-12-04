@@ -1,0 +1,47 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="bg-ink py-20 text-white">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2">
+    <div>
+      <h2 class="text-4xl font-black tracking-tight sm:text-5xl">Let&rsquo;s talk</h2>
+      <p class="mt-4 text-lg text-slate-300">
+        Want to talk about AI governance, responsible AI, or compliance work? Send a note or schedule a call.
+      </p>
+
+      <ul class="mt-8 space-y-3">
+        <li>
+          <a href={site.calendarUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">Schedule a call</a>
+        </li>
+        <li class="flex gap-6 pt-2">
+          <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" class="font-semibold underline decoration-accent-500 decoration-2 underline-offset-4 hover:text-accent-500">LinkedIn</a>
+          <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" class="font-semibold underline decoration-accent-500 decoration-2 underline-offset-4 hover:text-accent-500">GitHub</a>
+          <a href={site.resumeUrl} class="font-semibold underline decoration-accent-500 decoration-2 underline-offset-4 hover:text-accent-500">Download résumé</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Netlify Forms: Netlify detects this form at deploy time and emails submissions to the site owner. -->
+    <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company" class="space-y-4 rounded-lg bg-white/5 p-6 ring-1 ring-white/10">
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="hidden">
+        <label>Leave this empty: <input name="company" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div>
+        <label for="name" class="block text-sm font-semibold">Name</label>
+        <input id="name" name="name" type="text" required autocomplete="name" class="mt-1 w-full rounded-md border-0 bg-white px-3 py-2 text-ink" />
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-semibold">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email" class="mt-1 w-full rounded-md border-0 bg-white px-3 py-2 text-ink" />
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-semibold">Message</label>
+        <textarea id="message" name="message" rows="5" required class="mt-1 w-full rounded-md border-0 bg-white px-3 py-2 text-ink"></textarea>
+      </div>
+      <button type="submit" class="btn-primary w-full">Send message</button>
+    </form>
+  </div>
+</section>
