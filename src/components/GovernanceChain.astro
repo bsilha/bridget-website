@@ -1,0 +1,123 @@
+---
+import { chains } from '../data/site';
+/*
+  The hero's signature element: one real project traced from rule to decision.
+  Both chains are in the HTML. Without JavaScript they simply show one after the other.
+  With JavaScript (the `js` class is set on <html> before first paint) they become tabs
+  following the WAI-ARIA tabs pattern: arrow keys, Home and End move between tabs.
+  The first chain draws itself once on load (CSS in global.css); switching tabs cross-fades.
+*/
+---
+
+<div data-chain-tabs>
+  <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-white">How I work, traced end to end</h2>
+    <div role="tablist" aria-label="Choose a project" class="hidden shrink-0 rounded-md bg-white/10 p-1 js:inline-flex">
+      {
+        chains.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${c.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${c.id}`}
+            tabindex={i === 0 ? 0 : -1}
+            data-chain-tab
+            class="rounded px-4 py-2 text-sm font-semibold text-on-dark transition-colors hover:text-white aria-selected:bg-white aria-selected:text-ink"
+          >
+            {c.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    chains.map((chain, ci) => (
+      <section
+        id={`panel-${chain.id}`}
+        aria-labelledby={`tab-${chain.id}`}
+        data-chain-panel
+        data-inactive={ci === 0 ? undefined : ''}
+        class="mt-10 js:mt-2 focus-visible:outline-offset-8"
+      >
+        {/* Shown only without JavaScript, where there are no tabs to name the chain. */}
+        <h3 class="font-display text-xl font-bold text-white js:hidden">{chain.label}</h3>
+        <p class="mt-2 text-on-dark">{chain.summary}</p>
+        <ol class={`chain relative mt-10 grid gap-8 md:grid-cols-4 md:gap-6 ${ci === 0 ? 'chain-intro' : ''}`}>
+          {/* Connecting line: vertical on phones, horizontal from md up. */}
+          <span
+            aria-hidden="true"
+            class="chain-line absolute top-2 bottom-2 left-[7px] w-0.5 bg-mark md:top-[7px] md:right-[calc(25%-1.125rem-8px)] md:bottom-auto md:left-0 md:h-0.5 md:w-auto"
+          />
+          {chain.steps.map((s, i) => (
+            <li class="chain-step relative pl-8 md:pl-0" style={`--i: ${i}`}>
+              <span
+                aria-hidden="true"
+                class="absolute top-0 left-0 h-4 w-4 rounded-full border-[3px] border-mark bg-ink md:static md:block"
+              />
+              <p class="md:mt-5">
+                <span class="sr-only">Step {i + 1}: </span>
+                <span class="chain-label inline-block rounded-sm px-1.5 py-0.5 font-display text-lg leading-none font-bold text-ink">
+                  {s.step}
+                </span>
+              </p>
+              <p class="mt-3 max-w-[32ch] leading-snug text-white">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-chain-tabs]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-chain-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-chain-panel]')];
+
+    panels.forEach((p) => {
+      p.setAttribute('role', 'tabpanel');
+      p.tabIndex = 0;
+    });
+
+    const select = (index: number, moveFocus: boolean) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        const on = i === index;
+        panel.toggleAttribute('data-inactive', !on);
+        if (on) {
+          // Replace the one-time intro animation with a quick cross-fade.
+          const list = panel.querySelector('ol');
+          if (list) {
+            list.classList.remove('chain-intro', 'chain-swap');
+            void list.offsetWidth; // restart the animation
+            list.classList.add('chain-swap');
+          }
+        }
+      });
+      if (moveFocus) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i, false));
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const next =
+          e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+          : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+          : e.key === 'Home' ? 0
+          : e.key === 'End' ? last
+          : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+  }
+</script>

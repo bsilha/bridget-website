@@ -1,6 +1,8 @@
 # bridgetsilha.com
 
-Personal portfolio for Bridget Silha, built with [Astro](https://astro.build), Tailwind CSS, and small React components where the page needs interactivity. Hosted on Netlify.
+Personal portfolio for Bridget Silha, built with [Astro](https://astro.build) and Tailwind CSS. Hosted on Netlify.
+
+The site ships about 1.6 KB of JavaScript, all inlined: the phone menu (a native `<details>` element, so it works without JavaScript), the active-section highlight in the nav, and the governance-chain tabs. Without JavaScript, every section still shows; the two chains simply appear one after the other.
 
 ## Editing content
 

@@ -4,6 +4,10 @@
 @import '@fontsource-variable/public-sans';
 @import '@fontsource-variable/familjen-grotesk';
 
+/* `js:` applies only once the inline script in Base.astro has marked <html class="js">.
+   Without JavaScript, the page falls back to plain, fully visible content. */
+@custom-variant js (&:where(.js, .js *));
+
 /*
   Design system ("the reviewed file")
   - ink:        navy-black for text and the dark bands
@@ -76,6 +80,11 @@ summary,
 }
 .on-dark :focus-visible {
   outline-color: var(--color-mark);
+}
+
+/* Governance chain tabs: with JavaScript, only the selected chain shows. */
+.js [data-chain-panel][data-inactive] {
+  display: none;
 }
 
 .section-title {
