@@ -28,7 +28,7 @@
         {
           "position": "Senior Compliance Data Analyst",
           "startDate": "2026",
-          "endDate": "Present"
+          "endDate": "present"
         },
         {
           "position": "Compliance Specialist",
@@ -46,11 +46,11 @@
           "onSite": true
         },
         {
-          "text": "Tracked regulations across 40+ federal and state jurisdictions and turned changes into requirements engineers shipped across 7+ filing systems (e.g., NY import fields, GA disbursement codes), verifying releases with SQL.",
+          "text": "Tracked regulations across 40+ federal and state jurisdictions and turned changes into requirements engineers shipped across 7+ filing systems (for example, New York import fields and Georgia disbursement codes), verifying releases with SQL.",
           "onSite": true
         },
         {
-          "text": "Kept 35+ Georgia clients filing by the Feb 2026 deadline through a statewide e-filing system migration by validating Aristotle's build in the vendor's test environment months early; it launched with only minor issues.",
+          "text": "Kept 35+ Georgia clients filing by the February 2026 deadline through a statewide e-filing system migration by validating Aristotle’s build in the vendor’s test environment months early; it launched with only minor issues.",
           "onSite": false
         },
         {
@@ -106,14 +106,14 @@
     {
       "institution": "Stanford University, McCoy Family Center for Ethics in Society",
       "program": "Ethics, Technology, and Public Policy for Practitioners",
-      "date": "Nov 2026",
-      "summary": "Seven-week cohort course on algorithmic fairness, data privacy, and AI accountability. Final project: an AI risk assessment of my compliance tool using Stanford's Ethics Toolkit."
+      "date": "November 2026",
+      "summary": "Seven-week cohort course on algorithmic fairness, data privacy, and AI accountability. Final project: an AI risk assessment of my compliance tool using Stanford’s Ethics Toolkit."
     },
     {
       "institution": "Technologists for the Public Good",
       "program": "Mentorship Program, Mentee",
-      "date": "Jan 2026 – June 2026",
-      "summary": "Selected for a competitive program for public-interest technologists; met practitioners in tech policy and civic tech through my mentor's introductions."
+      "date": "January 2026 to June 2026",
+      "summary": "Selected for a competitive program for public-interest technologists; met practitioners in tech policy and civic tech through my mentor’s introductions."
     }
   ],
   "certificates": [

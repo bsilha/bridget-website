@@ -4,7 +4,7 @@ export const site = {
   url: 'https://bridgetsilha.com',
   title: 'Bridget Silha | AI Governance & Compliance',
   description:
-    'AI compliance and governance professional who turns complex regulation into controls and tests AI systems against them. 8 years in campaign finance compliance; Georgetown MPP.',
+    'AI compliance and governance professional who turns complex regulation into controls and tests AI systems against them. 8 years in campaign finance compliance; Georgetown Master of Public Policy.',
   focus: ['AI governance', 'responsible AI', 'AI compliance and risk', 'civic tech'],
   role: 'Senior Compliance Data Analyst',
   employer: 'Aristotle',
