@@ -22,19 +22,19 @@ const training = [
       <a href={site.resumeUrl} class="btn-secondary text-sm">Download résumé</a>
     </div>
 
-    <ol class="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+    <ol class="mt-10 divide-y divide-rule border-y border-rule">
       {
         jobs.map((job) => (
           <li class="grid gap-4 py-8 md:grid-cols-[16rem_1fr] md:gap-10">
             <div>
-              <h3 class="text-xl font-bold text-ink">{job.name}</h3>
-              <p class="text-sm text-slate-500">{job.location}</p>
+              <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-ink">{job.name}</h3>
+              <p class="text-sm text-muted">{job.location}</p>
               <ul class="mt-3 space-y-1 text-sm">
                 {job.roles.map((r) => (
                   <li>
-                    <span class="font-semibold text-slate-800">{r.position}</span>
+                    <span class="font-semibold text-ink">{r.position}</span>
                     <br />
-                    <span class="text-slate-500">
+                    <span class="text-muted">
                       {r.startDate} to {r.endDate}
                     </span>
                   </li>
@@ -42,14 +42,14 @@ const training = [
               </ul>
             </div>
             <div class="max-w-[68ch]">
-              <ul class="list-disc space-y-3 pl-5 leading-relaxed text-slate-700 marker:text-accent-500">
+              <ul class="list-disc space-y-3 pl-5 leading-relaxed text-ink marker:text-muted">
                 {job.shown.map((h) => (
                   <li>{h.text}</li>
                 ))}
               </ul>
               {job.hidden > 0 && (
-                <p class="mt-4 text-sm text-slate-600">
-                  <a href={site.resumeUrl} class="font-semibold text-brand-700 underline underline-offset-4">
+                <p class="mt-4 text-sm text-muted">
+                  <a href={site.resumeUrl} class="font-semibold text-civic underline underline-offset-4">
                     {job.hidden} more achievements
                   </a>{' '}
                   in the full résumé
@@ -63,13 +63,13 @@ const training = [
 
     <div class="mt-14 grid gap-12 lg:grid-cols-2">
       <div>
-        <h3 class="text-xl font-bold text-ink">Education and training</h3>
+        <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-ink">Education and training</h3>
         <ul class="mt-4 space-y-3">
           {
             training.map((t) => (
               <li class="leading-snug">
-                <span class="font-semibold text-slate-800">{t.what}</span>
-                <span class="block text-sm text-slate-500">
+                <span class="font-semibold text-ink">{t.what}</span>
+                <span class="block text-sm text-muted">
                   {t.where}
                   {t.when && `, ${t.when}`}
                 </span>
@@ -80,13 +80,13 @@ const training = [
       </div>
 
       <div>
-        <h3 class="text-xl font-bold text-ink">How I work</h3>
+        <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-ink">How I work</h3>
         <dl class="mt-4 space-y-4">
           {
             resume.skills.map((s) => (
               <div>
-                <dt class="font-semibold text-slate-800">{s.name.charAt(0).toUpperCase() + s.name.slice(1)}</dt>
-                <dd class="mt-0.5 leading-relaxed text-slate-600">{s.keywords.join(', ')}</dd>
+                <dt class="font-semibold text-ink">{s.name.charAt(0).toUpperCase() + s.name.slice(1)}</dt>
+                <dd class="mt-0.5 leading-relaxed text-muted">{s.keywords.join(', ')}</dd>
               </div>
             ))
           }

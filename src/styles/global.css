@@ -1,20 +1,31 @@
 @import 'tailwindcss';
-/* Public Sans: the U.S. Web Design System typeface, self-hosted so every visitor sees the same font. */
+/* Body: Public Sans, the U.S. Web Design System typeface (civic, plain, highly legible).
+   Display: Familjen Grotesk, a contemporary grotesk with warmth, clearly distinct from the body face. */
 @import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/familjen-grotesk';
 
+/*
+  Design system ("the reviewed file")
+  - ink:        navy-black for text and the dark bands
+  - civic:      links, primary buttons, the 19 correct answers
+  - mark:       highlighter yellow. Means "reviewed / verified / you are here".
+                Only ever a fill behind ink text, or a line on the ink background: never text on white.
+  - mark-soft:  a wash of the highlighter for the human section
+  - mist:       cool alternate surface for the AI tool spotlight
+*/
 @theme {
-  --color-brand-50: #eff4ff;
-  --color-brand-100: #dbe6fe;
-  --color-brand-600: #1f4fd1;
-  --color-brand-700: #1a40b0;
-  --color-brand-800: #17358c;
-  --color-brand-900: #0f2257;
-  --color-accent-50: #fff4ea;
-  --color-accent-500: #f26b1d;
-  --color-accent-600: #d9560b;
-  --color-ink: #0f172a;
+  --color-ink: #13172b;
+  --color-civic: #2445c8;
+  --color-civic-dark: #1a3399;
+  --color-mark: #ffd23f;
+  --color-mark-soft: #fff6d6;
+  --color-mist: #eef1f7;
+  --color-muted: #4a5368;
+  --color-rule: #d6dbe6;
+  --color-on-dark: #c9cfdb;
 
-  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Familjen Grotesk Variable', 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -30,38 +41,63 @@ html {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  @apply bg-white text-ink antialiased;
+  @apply bg-white font-sans text-ink antialiased;
 }
 
-/* Visible focus ring for keyboard users everywhere. */
+/* Focus: civic blue on light surfaces, highlighter on the dark bands. */
 :focus-visible {
-  outline: 3px solid var(--color-accent-500);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-civic);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-mark);
 }
 
 .section-title {
-  @apply mt-2 text-4xl font-black tracking-tight text-ink sm:text-5xl;
+  @apply font-display text-4xl leading-[1.05] font-bold tracking-[-0.02em] text-ink sm:text-5xl;
+}
+
+/* The highlighter: a marker stroke behind ink text. */
+.mark {
+  background-color: var(--color-mark);
+  color: var(--color-ink);
+  padding: 0.05em 0.3em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand-700 px-6 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-brand-800;
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-civic px-6 py-3 font-semibold text-white transition-colors hover:bg-civic-dark;
 }
 
 .btn-secondary {
   @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white;
 }
 
+.link {
+  @apply font-semibold text-civic underline decoration-2 underline-offset-4 hover:text-civic-dark;
+}
+
 /* Governance chain: the page's one orchestrated motion.
-   On load the line draws and the steps appear in order; switching tabs just cross-fades. */
+   On load the line draws and each step is "highlighted" in order, like a reviewer marking a file.
+   Switching tabs just cross-fades. Without motion, everything shows fully marked. */
+.chain-label {
+  background-image: linear-gradient(var(--color-mark), var(--color-mark));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .chain-intro .chain-line {
     transform-origin: top left;
-    animation: chain-draw-y 900ms ease-out both;
+    animation: chain-draw-y 1100ms cubic-bezier(0.65, 0, 0.35, 1) both;
   }
   @media (min-width: 48rem) {
     .chain-intro .chain-line {
@@ -69,11 +105,15 @@ body {
     }
   }
   .chain-intro .chain-step {
-    animation: chain-step-in 450ms ease-out both;
-    animation-delay: calc(var(--i) * 220ms + 150ms);
+    animation: chain-step-in 400ms ease-out both;
+    animation-delay: calc(var(--i) * 260ms + 120ms);
+  }
+  .chain-intro .chain-label {
+    animation: chain-mark 380ms cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: calc(var(--i) * 260ms + 300ms);
   }
   .chain-swap {
-    animation: chain-fade 250ms ease-out both;
+    animation: chain-fade 220ms ease-out both;
   }
 }
 
@@ -86,8 +126,12 @@ body {
   to { transform: scaleY(1); }
 }
 @keyframes chain-step-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes chain-mark {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
 }
 @keyframes chain-fade {
   from { opacity: 0; }
