@@ -39,11 +39,11 @@
       "highlights": [
         {
           "text": "Wrote an ethical risk assessment of an AI compliance research tool, weighing benefits, harms, and affected stakeholders; supported holding launch until after the 2026 midterms to limit election-season risk.",
-          "onSite": true
+          "onSite": false
         },
         {
           "text": "Built the tool: an MCP server, designed with Claude Code, that answers campaign finance questions for federal law plus New York, Georgia, and California (expanding to all 50 states), pulls live FEC API data, and generates federal filing deadlines; 19 of 20 test answers fully correct.",
-          "onSite": true
+          "onSite": false
         },
         {
           "text": "Tracked regulations across 40+ federal and state jurisdictions and turned changes into requirements engineers shipped across 7+ filing systems (for example, New York import fields and Georgia disbursement codes), verifying releases with SQL.",
@@ -55,11 +55,11 @@
         },
         {
           "text": "Logged and resolved 34 issues (24 bugs, 10 improvements) through UAT test scenarios before a major compliance UI release, and caught an FEC Form 24 bug before it blocked client filings on two platforms.",
-          "onSite": false
+          "onSite": true
         },
         {
           "text": "Advised New York and Georgia regulators on campaign finance system modernization, defining transaction requirements and technical specs for 100+ clients reporting up to $3M in contributions; primary liaison to 5 state agencies.",
-          "onSite": false
+          "onSite": true
         },
         {
           "text": "Gave leadership automatically refreshed visibility into 30,000+ FEC submissions over 6 years by designing a centralized reporting database and Power BI and Tableau dashboards for high-volume filing cycles.",

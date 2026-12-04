@@ -119,6 +119,8 @@ The site should feel like a well-reviewed compliance file: calm, precise, and ma
 - **One bold thing.** The governance chain in the hero is the signature element. Everything around it stays quiet.
 - **One motion.** The chain draws itself once on load and each step label is highlighted in turn. Nothing else moves on its own. Under reduced motion, nothing moves at all.
 - **Sentence case, numerals, curly quotes.** See the copy rules in the README of the project plan.
+- **One filled button per screen.** The filled civic-blue button is the primary action (Download résumé in the hero). Other actions, including the nav's Schedule a call, use the outlined style.
+- **Each section adds new evidence.** Don't repeat the same achievement in more than one section; the AI tool is covered by the chain, Selected work and its own section, so Experience shows other work.
 - **Avoid:** all-caps eyebrow labels, pill tags, identical card grids, one highlighted word in a headline, big-number stat strips, two-tone wordmarks, middle-dot meta strings.
 
 ## Color roles
@@ -148,3 +150,4 @@ Translucent overlays (header `white` at 90%, tab track `white` at 10%, photo cap
 - Page width: `max-w-6xl` (1152px) with 24px side padding, via the shared `Section` component.
 - Sections: 80px vertical padding. Backgrounds come only from `Section`'s `tone` (`plain`, `mist`, `mark`, `ink`).
 - Reading line length: about 65 characters for paragraphs.
+- Breakpoints: phones and tablets share one layout (photo beside the name, governance chain vertical). Side-by-side layouts and the horizontal chain start at 1024px (`lg`).

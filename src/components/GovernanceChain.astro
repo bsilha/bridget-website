@@ -44,19 +44,19 @@ import { chains } from '../data/site';
         {/* Shown only without JavaScript, where there are no tabs to name the chain. */}
         <h3 class="font-display text-xl font-bold text-white js:hidden">{chain.label}</h3>
         <p class="mt-2 text-on-dark">{chain.summary}</p>
-        <ol class={`chain relative mt-10 grid gap-8 md:grid-cols-4 md:gap-6 ${ci === 0 ? 'chain-intro' : ''}`}>
+        <ol class={`chain relative mt-10 grid gap-8 lg:grid-cols-4 lg:gap-6 ${ci === 0 ? 'chain-intro' : ''}`}>
           {/* Connecting line: vertical on phones, horizontal from md up. */}
           <span
             aria-hidden="true"
-            class="chain-line absolute top-2 bottom-2 left-[7px] w-0.5 bg-mark md:top-[7px] md:right-[calc(25%-1.125rem-8px)] md:bottom-auto md:left-0 md:h-0.5 md:w-auto"
+            class="chain-line absolute top-2 bottom-2 left-[7px] w-0.5 bg-mark lg:top-[7px] lg:right-[calc(25%-1.125rem-8px)] lg:bottom-auto lg:left-0 lg:h-0.5 lg:w-auto"
           />
           {chain.steps.map((s, i) => (
-            <li class="chain-step relative pl-8 md:pl-0" style={`--i: ${i}`}>
+            <li class="chain-step relative pl-8 lg:pl-0" style={`--i: ${i}`}>
               <span
                 aria-hidden="true"
-                class="absolute top-0 left-0 h-4 w-4 rounded-full border-[3px] border-mark bg-ink md:static md:block"
+                class="absolute top-0 left-0 h-4 w-4 rounded-full border-[3px] border-mark bg-ink lg:static lg:block"
               />
-              <p class="md:mt-5">
+              <p class="lg:mt-5">
                 <span class="sr-only">Step {i + 1}: </span>
                 <span class="chain-label inline-block rounded-sm px-1.5 py-0.5 font-display text-lg leading-none font-bold text-ink">
                   {s.step}
