@@ -102,7 +102,7 @@ summary,
 .mark {
   background-color: var(--color-mark);
   color: var(--color-ink);
-  padding: 0.05em 0.3em;
+  padding: 2px 8px; /* spacing tokens 0-5 and 2 */
   border-radius: 2px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;

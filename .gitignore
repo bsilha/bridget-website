@@ -12,3 +12,6 @@ dist/
 !.env.example
 npm-debug.log*
 .netlify/
+
+# design-qe run output
+.design-qe/
