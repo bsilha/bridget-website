@@ -85,7 +85,7 @@ export default function Nav({ items, resumeUrl, calendarUrl }: Props) {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((isOpen) => !isOpen)}
         >
           {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </button>
