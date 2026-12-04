@@ -6,7 +6,7 @@ import { nav, site } from '../data/site';
 const linkClass =
   "relative py-1 text-sm font-medium text-muted transition-colors hover:text-civic aria-[current=true]:text-civic after:absolute after:-bottom-1.5 after:left-0 after:h-[3px] after:w-full after:rounded-full after:bg-civic after:opacity-0 after:content-[''] aria-[current=true]:after:opacity-100";
 const mobileLinkClass =
-  'block py-2 text-sm font-medium text-muted hover:text-civic aria-[current=true]:font-semibold aria-[current=true]:text-civic';
+  'flex min-h-11 items-center text-sm font-medium text-muted hover:text-civic aria-[current=true]:font-semibold aria-[current=true]:text-civic';
 ---
 
 <header class="sticky top-0 z-50 border-b border-rule bg-white/90 backdrop-blur">
@@ -26,7 +26,7 @@ const mobileLinkClass =
         ))
       }
       <li>
-        <a href={site.resumeUrl} class="flex items-center gap-1 text-sm font-medium text-muted hover:text-civic">
+        <a href={site.resumeUrl} class="flex items-center gap-1 py-2 text-sm font-medium text-muted hover:text-civic">
           <Icon name="file-text" /> Résumé
         </a>
       </li>
@@ -40,7 +40,7 @@ const mobileLinkClass =
     <!-- Phone menu: a native <details> element, so it opens and closes even without JavaScript. -->
     <details class="group/menu lg:hidden" data-mobile-menu>
       <summary
-        class="flex cursor-pointer list-none items-center rounded p-2 text-ink [&::-webkit-details-marker]:hidden"
+        class="flex cursor-pointer list-none items-center rounded p-2.5 text-ink [&::-webkit-details-marker]:hidden"
       >
         <span class="sr-only">Menu</span>
         <Icon name="menu" size={24} class="group-open/menu:hidden" />
@@ -58,7 +58,7 @@ const mobileLinkClass =
             ))
           }
           <li>
-            <a href={site.resumeUrl} class="block py-2 text-sm font-medium text-muted hover:text-civic">Résumé</a>
+            <a href={site.resumeUrl} class="flex min-h-11 items-center text-sm font-medium text-muted hover:text-civic">Résumé</a>
           </li>
           <li class="pt-2">
             <a href={site.calendarUrl} target="_blank" rel="noopener noreferrer" class="btn-primary w-full text-sm">

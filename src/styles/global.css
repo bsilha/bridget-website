@@ -65,6 +65,13 @@ dd {
   text-wrap: pretty;
 }
 
+/* Tailwind 4 resets buttons to the default arrow cursor; clickable things should show a pointer. */
+button:not(:disabled),
+summary,
+[role='tab'] {
+  cursor: pointer;
+}
+
 a,
 button,
 summary,

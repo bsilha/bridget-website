@@ -40,7 +40,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
         projects.map((p) => (
           <li class="grid gap-1 py-4 md:grid-cols-[20rem_1fr] md:gap-10">
             <h3 class="font-semibold text-ink">
-              <a href={p.link} target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 hover:text-civic hover:decoration-civic">
+              <a href={p.link} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center underline decoration-rule underline-offset-4 hover:text-civic hover:decoration-civic">
                 {p.title}
                 <span class="sr-only"> (opens in a new tab)</span>
               </a>
