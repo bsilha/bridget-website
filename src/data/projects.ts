@@ -4,7 +4,7 @@
 export const featured = {
   title: 'Campaign finance AI research tool',
   intro:
-    'An MCP server, designed with Claude Code, that answers campaign finance questions for federal law plus New York, Georgia, and California (expanding to all 50 states), pulls live FEC API data, and generates federal filing deadlines.',
+    'A Model Context Protocol (MCP) server, designed with Claude Code, that answers campaign finance questions for federal law plus New York, Georgia, and California (expanding to all 50 states), pulls live FEC API data, and generates federal filing deadlines.',
   test: {
     heading: 'Does it give the right answer?',
     result: { correct: 19, total: 20 },

@@ -42,7 +42,7 @@ export const chains: Chain[] = [
     summary: 'An AI tool for campaign finance compliance, from the law to the launch decision.',
     steps: [
       { step: 'Rule', text: 'Federal campaign finance law, plus New York, Georgia, and California' },
-      { step: 'Build', text: 'An AI assistant that answers compliance questions, pulls live FEC data, and generates filing deadlines' },
+      { step: 'Build', text: 'An AI assistant that answers compliance questions, pulls live data from the Federal Election Commission (FEC), and generates filing deadlines' },
       { step: 'Test', text: '20 federal and state questions with verifiable answers: 19 fully correct' },
       { step: 'Decide', text: 'Ethical risk assessment of benefits, harms, and stakeholders, then held launch until after the 2026 midterms' },
     ],

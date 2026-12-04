@@ -48,7 +48,7 @@ export default function Nav({ items, resumeUrl, calendarUrl }: Props) {
   return (
     <header className="sticky top-0 z-50 border-b border-rule bg-white/90 backdrop-blur">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#top" className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+        <a href="#top" translate="no" className="font-display text-2xl font-bold tracking-[-0.02em] text-ink hover:text-civic">
           Bridget Silha
         </a>
 
@@ -106,7 +106,7 @@ export default function Nav({ items, resumeUrl, calendarUrl }: Props) {
               </li>
             ))}
             <li>
-              <a href={resumeUrl} className="block py-2 text-sm font-medium text-muted">
+              <a href={resumeUrl} className="block py-2 text-sm font-medium text-muted hover:text-civic">
                 Résumé
               </a>
             </li>

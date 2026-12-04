@@ -50,6 +50,25 @@ body {
   @apply bg-white font-sans text-ink antialiased;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+a,
+button,
+summary,
+[role='tab'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Focus: civic blue on light surfaces, highlighter on the dark bands. */
 :focus-visible {
   outline: 3px solid var(--color-civic);
