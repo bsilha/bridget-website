@@ -1,0 +1,30 @@
+---
+/*
+  The shared shell for every page section: background, vertical rhythm, and page width.
+  `tone` is an explicit variant (not a set of booleans), limited to the design system's surfaces:
+    plain: white · mist: cool grey-blue (AI tool spotlight) · mark: highlighter wash (human section)
+    ink: navy band with light text (focus rings switch to the highlighter there)
+  Section content goes in the default slot.
+*/
+interface Props {
+  id: string;
+  tone?: 'plain' | 'mist' | 'mark' | 'ink';
+  /** Draw a hairline above the section, for two plain sections in a row. */
+  divider?: boolean;
+}
+
+const { id, tone = 'plain', divider = false } = Astro.props;
+
+const toneClass = {
+  plain: 'bg-white',
+  mist: 'bg-mist',
+  mark: 'bg-mark-soft',
+  ink: 'on-dark bg-ink text-white',
+}[tone];
+---
+
+<section id={id} class:list={[toneClass, 'py-20', divider && 'border-t border-rule']}>
+  <div class="mx-auto max-w-6xl px-6">
+    <slot />
+  </div>
+</section>

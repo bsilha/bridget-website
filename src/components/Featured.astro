@@ -1,43 +1,42 @@
 ---
+import Section from './Section.astro';
 import { featured } from '../data/projects';
 
 const { correct, total } = featured.test.result;
 const squares = Array.from({ length: total }, (_, i) => i < correct);
 ---
 
-<section id="featured" class="bg-mist py-20">
-  <div class="mx-auto max-w-6xl px-6">
-    <h2 class="section-title">{featured.title}</h2>
-    <p class="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink">{featured.intro}</p>
+<Section id="featured" tone="mist">
+  <h2 class="section-title">{featured.title}</h2>
+  <p class="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink">{featured.intro}</p>
 
-    <div class="mt-12 grid gap-12 border-t border-rule pt-12 lg:grid-cols-2 lg:gap-16">
-      <figure>
-        <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-ink">{featured.test.heading}</h3>
-        <div class="mt-6 grid w-full max-w-md grid-cols-10 gap-1.5 sm:gap-2" role="img" aria-label={`${correct} of ${total} test answers fully correct`}>
-          {
-            squares.map((ok) => (
-              <span class={`aspect-square rounded-[3px] ${ok ? 'bg-civic' : 'border-[3px] border-ink bg-white'}`} />
-            ))
-          }
-        </div>
-        <figcaption class="mt-6">
-          <span class="block font-display text-6xl leading-none font-bold tracking-[-0.03em] text-ink">{correct} of {total}</span>
-          <span class="mt-2 block text-muted">answers fully correct</span>
-          <span class="mt-5 block max-w-[52ch] leading-relaxed text-ink">{featured.test.method}</span>
-        </figcaption>
-      </figure>
-
-      <div class="lg:border-l lg:border-rule lg:pl-16">
-        <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-ink">{featured.assess.heading}</h3>
-        <ul class="mt-6 list-disc space-y-4 pl-5 text-lg leading-relaxed text-ink marker:text-muted">
-          {featured.assess.points.map((p) => <li>{p}</li>)}
-        </ul>
-        {/* Bridget's words (Dec 4, 2026). Highlighted because it is the judgment call. */}
-        <p class="mt-8 font-display text-2xl leading-snug font-medium text-ink">
-          <span class="mark">Before saying &ldquo;let&rsquo;s use AI,&rdquo; let&rsquo;s ask &ldquo;what are we trying to accomplish?&rdquo;</span>
-          Knowing when not to ship is part of the work.
-        </p>
+  <div class="mt-12 grid gap-12 border-t border-rule pt-12 lg:grid-cols-2 lg:gap-16">
+    <figure>
+      <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-ink">{featured.test.heading}</h3>
+      <div class="mt-6 grid w-full max-w-md grid-cols-10 gap-1.5 sm:gap-2" role="img" aria-label={`${correct} of ${total} test answers fully correct`}>
+        {
+          squares.map((ok) => (
+            <span class={`aspect-square rounded-[3px] ${ok ? 'bg-civic' : 'border-[3px] border-ink bg-white'}`} />
+          ))
+        }
       </div>
+      <figcaption class="mt-6">
+        <span class="block font-display text-6xl leading-none font-bold tracking-[-0.03em] text-ink">{correct} of {total}</span>
+        <span class="mt-2 block text-muted">answers fully correct</span>
+        <span class="mt-5 block max-w-[52ch] leading-relaxed text-ink">{featured.test.method}</span>
+      </figcaption>
+    </figure>
+
+    <div class="lg:border-l lg:border-rule lg:pl-16">
+      <h3 class="font-display text-2xl font-bold tracking-[-0.01em] text-ink">{featured.assess.heading}</h3>
+      <ul class="mt-6 list-disc space-y-4 pl-5 text-lg leading-relaxed text-ink marker:text-muted">
+        {featured.assess.points.map((p) => <li>{p}</li>)}
+      </ul>
+      {/* Bridget's words (Dec 4, 2026). Highlighted because it is the judgment call. */}
+      <p class="mt-8 font-display text-2xl leading-snug font-medium text-ink">
+        <span class="mark">Before saying &ldquo;let&rsquo;s use AI,&rdquo; let&rsquo;s ask &ldquo;what are we trying to accomplish?&rdquo;</span>
+        Knowing when not to ship is part of the work.
+      </p>
     </div>
   </div>
-</section>
+</Section>

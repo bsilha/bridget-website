@@ -16,6 +16,19 @@ All the words, links, and photos live in `src/data/`. You rarely need to touch t
 | `src/data/beyond.ts` | Beyond the Data photos and the recipe link |
 | `public/Bridget_Silha_Resume.pdf` | The downloadable résumé. Replace this file to update it. |
 
+## Adding a section
+
+Wrap new content in the shared `Section` component so spacing, page width and backgrounds stay consistent:
+
+```astro
+<Section id="talks" tone="mist">
+  <h2 class="section-title">Talks</h2>
+  ...
+</Section>
+```
+
+`tone` is one of `plain` (default), `mist`, `mark` (highlighter wash) or `ink` (dark band). Add `divider` for a hairline above two plain sections in a row.
+
 ## Running locally
 
 ```bash

@@ -26,7 +26,6 @@ export type Selected = {
   outcome: string;
   context: string;
   href: string;
-  external?: boolean;
 };
 
 export const selected: Selected[] = [
@@ -53,7 +52,6 @@ export const selected: Selected[] = [
     outcome: 'A machine learning model that predicts whether a political committee is a Super PAC.',
     context: 'Independent machine learning project',
     href: 'https://drive.google.com/file/d/1M68OZeIbnf3py4-obOblnNjLuUiNa2kX/view?usp=sharing',
-    external: true,
   },
 ];
 
